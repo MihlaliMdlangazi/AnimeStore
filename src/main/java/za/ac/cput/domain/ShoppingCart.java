@@ -19,7 +19,6 @@ public class ShoppingCart {
         this.status = builder.status;
     }
 
-
     public String getCartId()
     {
         return cartId;
@@ -40,8 +39,6 @@ public class ShoppingCart {
     {
         return status;
     }
-
-
 
     @Override
     public boolean equals(Object o) {
@@ -67,7 +64,7 @@ public class ShoppingCart {
         return st1;
     }
 
-    // Builder Pattern Implementation
+
     public static class Builder {
         private String cartId;
         private String userId;
