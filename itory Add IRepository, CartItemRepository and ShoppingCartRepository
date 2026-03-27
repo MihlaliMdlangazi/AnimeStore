@@ -1,0 +1,14 @@
+* [33m10669dd[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32m222035749[m[33m, [m[1;31morigin/222035749[m[33m)[m Implement CartItemFactory and ShoppingCartFactory
+* [33m6b8f12e[m feat(domain): Implement ShoppingCart and CartItem entities with Builder Pattern
+[31m|[m *   [33m93f98f7[m[33m ([m[1;35mrefs/stash[m[33m)[m WIP on 222035749: b8334f1 Implement ShoppingCart and CartItem entities with Builder Pattern
+[31m|[m [32m|[m[33m\[m  
+[31m|[m [32m|[m * [33m3a94a7c[m index on 222035749: b8334f1 Implement ShoppingCart and CartItem entities with Builder Pattern
+[31m|[m [32m|[m[32m/[m  
+[31m|[m * [33mb8334f1[m Implement ShoppingCart and CartItem entities with Builder Pattern
+[31m|[m[31m/[m  
+* [33md102bfc[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m fully project  219354359 user class
+*   [33m5952a9e[m Merge pull request #1 from Mhlana17/master
+[34m|[m[35m\[m  
+[34m|[m * [33m5b399bf[m initial commit
+[34m|[m[34m/[m  
+* [33ma8728f1[m fully project  219354359
