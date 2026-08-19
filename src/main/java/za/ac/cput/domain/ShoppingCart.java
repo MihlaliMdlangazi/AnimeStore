@@ -1,16 +1,26 @@
 package za.ac.cput.domain;
+
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Entity
+@Table(name = "shopping_carts")
 public class ShoppingCart {
-    private String cartId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long cartId;
     private String userId;
+
+    @OneToMany(mappedBy = "shoppingCart")
     private List<CartItem> items;
     private double totalAmount;
     private String status;
 
-    // Private constructor for Builder
+    protected ShoppingCart() {
+    }
+
     private ShoppingCart(Builder builder) {
         this.cartId = builder.cartId;
         this.userId = builder.userId;
@@ -19,24 +29,23 @@ public class ShoppingCart {
         this.status = builder.status;
     }
 
-    public String getCartId()
-    {
+    public Long getCartId() {
         return cartId;
     }
-    public String getUserId()
-    {
+
+    public String getUserId() {
         return userId;
     }
-    public List<CartItem> getItems()
-    {
+
+    public List<CartItem> getItems() {
         return items;
     }
-    public double getTotalAmount()
-    {
+
+    public double getTotalAmount() {
         return totalAmount;
     }
-    public String getStatus()
-    {
+
+    public String getStatus() {
         return status;
     }
 
@@ -55,24 +64,22 @@ public class ShoppingCart {
 
     @Override
     public String toString() {
-        String st1="ShoppingCart: " +"\n"+
-                "CartId" + cartId + "\n" +
+        return "ShoppingCart: " + "\n" +
+                "CartId: " + cartId + "\n" +
                 "UserId: " + userId + "\n" +
-                "Items: " + items +"\n"+
-                "Total Amount: " + totalAmount +"\n"+
-                "Status: '" + status;
-        return st1;
+                "Items: " + items + "\n" +
+                "Total Amount: " + totalAmount + "\n" +
+                "Status: " + status;
     }
 
-
     public static class Builder {
-        private String cartId;
+        private Long cartId;
         private String userId;
         private List<CartItem> items;
         private double totalAmount;
         private String status;
 
-        public Builder setCartId(String cartId) {
+        public Builder setCartId(Long cartId) {
             this.cartId = cartId;
             return this;
         }
@@ -96,7 +103,6 @@ public class ShoppingCart {
             this.status = status;
             return this;
         }
-
 
         public Builder copy(ShoppingCart shoppingCart) {
             this.cartId = shoppingCart.cartId;

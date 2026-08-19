@@ -1,67 +1,76 @@
 package za.ac.cput.repository;
 
 import za.ac.cput.domain.ShoppingCart;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
-public class ShoppingCartRepository implements IRepository<ShoppingCart, String> {
-
-    private static ShoppingCartRepository instance = null;
-    private Map<String, ShoppingCart> cartMap;
+public class ShoppingCartRepository implements IRepository<ShoppingCart, Long> {
+    private static ShoppingCartRepository repository = null;
+    private List<ShoppingCart> cartList;
 
     private ShoppingCartRepository() {
-        cartMap = new HashMap<>();
+        cartList = new ArrayList<>();
     }
 
     public static ShoppingCartRepository getInstance() {
-        if (instance == null) {
-            instance = new ShoppingCartRepository();
+        if (repository == null) {
+            repository = new ShoppingCartRepository();
         }
-        return instance;
+        return repository;
+    }
+
+    public void clear() {
+        cartList.clear();
     }
 
     @Override
     public ShoppingCart create(ShoppingCart cart) {
-        if (cart == null || cart.getCartId() == null) {
+        if (cart == null) {
             throw new IllegalArgumentException("ShoppingCart cannot be null");
         }
-        cartMap.put(cart.getCartId(), cart);
+        cartList.add(cart);
         return cart;
     }
 
     @Override
-    public Optional<ShoppingCart> read(String id) {
-        if (id == null || id.isEmpty()) {
-            throw new IllegalArgumentException("ID cannot be null or empty");
+    public Optional<ShoppingCart> read(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("ID cannot be null");
         }
-        return Optional.ofNullable(cartMap.get(id));
+        for (ShoppingCart cart : cartList) {
+            if (cart.getCartId().equals(id)) {
+                return Optional.of(cart);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public ShoppingCart update(ShoppingCart cart) {
-        if (cart == null || cart.getCartId() == null) {
-            throw new IllegalArgumentException("ShoppingCart cannot be null");
+        Optional<ShoppingCart> oldCart = read(cart.getCartId());
+        if (oldCart.isPresent()) {
+            cartList.remove(oldCart.get());
+            cartList.add(cart);
+            return cart;
         }
-        if (!cartMap.containsKey(cart.getCartId())) {
-            throw new IllegalStateException("ShoppingCart not found");
-        }
-        cartMap.put(cart.getCartId(), cart);
-        return cart;
+        throw new IllegalStateException("ShoppingCart not found with id: " + cart.getCartId());
     }
 
     @Override
-    public boolean delete(String id) {
-        if (id == null || id.isEmpty()) {
-            throw new IllegalArgumentException("ID cannot be null or empty");
+    public boolean delete(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("ID cannot be null");
         }
-        return cartMap.remove(id) != null;
+        Optional<ShoppingCart> cartToDelete = read(id);
+        if (cartToDelete.isPresent()) {
+            return cartList.remove(cartToDelete.get());
+        }
+        return false;
     }
 
     @Override
     public List<ShoppingCart> getAll() {
-        return new ArrayList<>(cartMap.values());
-    }
-
-    public void clear() {
-        cartMap.clear();
+        return cartList;
     }
 }
