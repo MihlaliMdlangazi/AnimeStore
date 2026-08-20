@@ -84,7 +84,7 @@ class ShoppingCartRepositoryTest {
 
     @Test
     void delete_shouldReturnFalse_whenIdDoesNotExist() {
-        boolean deleted = repository.delete("nonexistent-id");
+        boolean deleted = repository.delete(999L);
         assertFalse(deleted);
     }
 

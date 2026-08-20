@@ -1,16 +1,18 @@
 package za.ac.cput.repository;
 
+import org.springframework.stereotype.Repository;
 import za.ac.cput.domain.CartItem;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
-import java.util.*;
-
-public class CartItemRepository implements IRepository<CartItem, String> {
-
-    private static CartItemRepository instance = null;
-    private Map<String, CartItem> cartItemMap;
+@Repository
+public class CartItemRepository implements IRepository<CartItem, Long> {
+    private static CartItemRepository instance;
+    private List<CartItem> cartItemList;
 
     private CartItemRepository() {
-        cartItemMap = new HashMap<>();
+        cartItemList = new ArrayList<>();
     }
 
     public static CartItemRepository getInstance() {
@@ -20,49 +22,54 @@ public class CartItemRepository implements IRepository<CartItem, String> {
         return instance;
     }
 
+    public void clear() {
+        cartItemList.clear();
+    }
+
     @Override
-    public CartItem create(CartItem cartItem) {
-        if (cartItem == null || cartItem.getCartItemId() == null) {
+    public CartItem create(CartItem item) {
+        if (item == null) {
             throw new IllegalArgumentException("CartItem cannot be null");
         }
-        cartItemMap.put(cartItem.getCartItemId(), cartItem);
-        return cartItem;
+        cartItemList.add(item);
+        return item;
     }
 
     @Override
-    public Optional<CartItem> read(String id) {
-        if (id == null || id.isEmpty()) {
-            throw new IllegalArgumentException("ID cannot be null or empty");
+    public Optional<CartItem> read(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("ID cannot be null");
         }
-        return Optional.ofNullable(cartItemMap.get(id));
+        for (CartItem item : cartItemList) {
+            if (item.getCartItemId().equals(id)) {
+                return Optional.of(item);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
-    public CartItem update(CartItem cartItem) {
-        if (cartItem == null || cartItem.getCartItemId() == null) {
-            throw new IllegalArgumentException("CartItem cannot be null");
+    public CartItem update(CartItem item) {
+        Optional<CartItem> oldItem = read(item.getCartItemId());
+        if (oldItem.isPresent()) {
+            cartItemList.remove(oldItem.get());
+            cartItemList.add(item);
+            return item;
         }
-        if (!cartItemMap.containsKey(cartItem.getCartItemId())) {
-            throw new IllegalStateException("CartItem not found");
-        }
-        cartItemMap.put(cartItem.getCartItemId(), cartItem);
-        return cartItem;
+        throw new IllegalStateException("CartItem not found with id: " + item.getCartItemId());
     }
 
     @Override
-    public boolean delete(String id) {
-        if (id == null || id.isEmpty()) {
-            throw new IllegalArgumentException("ID cannot be null or empty");
+    public boolean delete(Long id) {
+        Optional<CartItem> itemToDelete = read(id);
+        if (itemToDelete.isPresent()) {
+            return cartItemList.remove(itemToDelete.get());
         }
-        return cartItemMap.remove(id) != null;
+        return false;
     }
 
     @Override
     public List<CartItem> getAll() {
-        return new ArrayList<>(cartItemMap.values());
-    }
-
-    public void clear() {
-        cartItemMap.clear();
+        return cartItemList;
     }
 }

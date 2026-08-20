@@ -1,40 +1,57 @@
 package za.ac.cput.domain;
+
+import jakarta.persistence.*;
 import java.util.Objects;
 
 //author: Mihlali Mdlangazi
 //student number: 222035749
 //Date: 23 March 2026
 
+@Entity
+@Table(name = "cart_items")
 public class CartItem {
-    private String cartItemId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long cartItemId;
     private String productId;
     private int quantity;
     private double lineTotal;
 
+    @ManyToOne
+    @JoinColumn(name = "cart_id")
+    private ShoppingCart shoppingCart;
+
+    protected CartItem() {
+    }
 
     private CartItem(Builder builder) {
         this.cartItemId = builder.cartItemId;
         this.productId = builder.productId;
         this.quantity = builder.quantity;
         this.lineTotal = builder.lineTotal;
+        this.shoppingCart = builder.shoppingCart;
     }
+
     // Getters
-    public String getCartItemId()
-    {
+    public Long getCartItemId() {
         return cartItemId;
     }
-    public String getProductId()
-    {
+
+    public String getProductId() {
         return productId;
     }
-    public int getQuantity()
-    { return quantity;
+
+    public int getQuantity() {
+        return quantity;
     }
-    public double getLineTotal()
-    {
+
+    public double getLineTotal() {
         return lineTotal;
     }
 
+    public ShoppingCart getShoppingCart() {
+        return shoppingCart;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -51,22 +68,21 @@ public class CartItem {
 
     @Override
     public String toString() {
-        String Str =  "CartItem: " +
+        return "CartItem: " +
                 "CartItemId: " + cartItemId + "\n" +
                 "ProductId: " + productId + "\n" +
-                "Quantity: " + quantity +"\n"+
+                "Quantity: " + quantity + "\n" +
                 "LineTotal: " + lineTotal;
-        return Str;
     }
 
-
     public static class Builder {
-        private String cartItemId;
+        private Long cartItemId;
         private String productId;
         private int quantity;
         private double lineTotal;
+        private ShoppingCart shoppingCart;
 
-        public Builder setCartItemId(String cartItemId) {
+        public Builder setCartItemId(Long cartItemId) {
             this.cartItemId = cartItemId;
             return this;
         }
@@ -86,12 +102,17 @@ public class CartItem {
             return this;
         }
 
-        
+        public Builder setShoppingCart(ShoppingCart shoppingCart) {
+            this.shoppingCart = shoppingCart;
+            return this;
+        }
+
         public Builder copy(CartItem cartItem) {
             this.cartItemId = cartItem.cartItemId;
             this.productId = cartItem.productId;
             this.quantity = cartItem.quantity;
             this.lineTotal = cartItem.lineTotal;
+            this.shoppingCart = cartItem.shoppingCart;
             return this;
         }
 
