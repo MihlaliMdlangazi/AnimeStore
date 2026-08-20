@@ -1,12 +1,14 @@
 package za.ac.cput.repository;
 
+import org.springframework.stereotype.Repository;
 import za.ac.cput.domain.ShoppingCart;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class ShoppingCartRepository implements IRepository<ShoppingCart, Long> {
-    private static ShoppingCartRepository repository = null;
+    private static ShoppingCartRepository instance;
     private List<ShoppingCart> cartList;
 
     private ShoppingCartRepository() {
@@ -14,10 +16,10 @@ public class ShoppingCartRepository implements IRepository<ShoppingCart, Long> {
     }
 
     public static ShoppingCartRepository getInstance() {
-        if (repository == null) {
-            repository = new ShoppingCartRepository();
+        if (instance == null) {
+            instance = new ShoppingCartRepository();
         }
-        return repository;
+        return instance;
     }
 
     public void clear() {
@@ -59,9 +61,6 @@ public class ShoppingCartRepository implements IRepository<ShoppingCart, Long> {
 
     @Override
     public boolean delete(Long id) {
-        if (id == null) {
-            throw new IllegalArgumentException("ID cannot be null");
-        }
         Optional<ShoppingCart> cartToDelete = read(id);
         if (cartToDelete.isPresent()) {
             return cartList.remove(cartToDelete.get());
